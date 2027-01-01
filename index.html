@@ -4,19 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IP 纯净度自查</title>
-<meta name="description" content="输入 IP，查看归属地、ISP 与网络类型，粗判纯净度">
+<meta name="description" content="输入 IPv4 / IPv6，双数据源交叉查看归属地、ISP 与网络类型，粗判纯净度">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <h1>IP 纯净度自查</h1>
-  <p class="sub">输入一个 IPv4 地址，查看它的归属地、运营商和网络类型。留空则查你当前出口 IP。</p>
+  <p class="sub">输入一个 IPv4 或 IPv6 地址，查看它的归属地、运营商和网络类型。留空则查你当前出口 IP。结果会用两个公开数据源交叉核对。</p>
   <form id="form">
-    <input id="ip" inputmode="decimal" placeholder="例如 8.8.8.8（留空查本机出口）" autocomplete="off">
+    <input id="ip" placeholder="例如 8.8.8.8 或 2606:4700:4700::1111（留空查本机出口）" autocomplete="off" spellcheck="false">
     <button type="submit">查询</button>
   </form>
+  <section id="history" hidden>
+    <div class="history-head">
+      <span>最近查询</span>
+      <button type="button" id="clear-history" class="ghost">清空</button>
+    </div>
+    <div id="history-list"></div>
+  </section>
   <div id="result" hidden></div>
-  <p class="note">数据来自 ipapi.co 公开接口，结果为粗判：住宅宽带通常比机房/托管 IP 更“干净”，但任何公开数据库都不能保证某个服务（如注册风控）的判定结果。</p>
+  <p class="note">数据来自 ipapi.co 与 ipwho.is 公开接口，结果为粗判：住宅宽带通常比机房/托管 IP 更“干净”，但任何公开数据库都不能保证某个服务（如注册风控）的判定结果。查询历史只存在你自己的浏览器里。</p>
 </main>
 <script src="script.js"></script>
 </body>
